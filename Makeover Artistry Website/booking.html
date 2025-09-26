@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Beauty Services</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+   <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:400,700&display=swap">
+ <style>
+    
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Roboto', sans-serif;
+  line-height: 1.4;
+  color: #333;
+}
+
+.container {
+  width: 90%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+
+.site-header {
+  background-color: #583150;
+  color: white;
+  position: relative;
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 15px 0;
+}
+
+.logo img {
+  height: 100px;
+}
+
+.site-nav ul {
+  list-style: none;
+  display: flex;
+  gap: 20px;
+}
+
+.site-nav ul li a {
+  text-decoration: none;
+  color: white;
+  font-weight: bold;
+  font-size: 20px;
+}
+.nav-icons {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.search-box {
+    display: flex;
+    align-items: center;
+    border-radius: 10px;
+    padding: 20px 10px;
+    background-color: #ccc;
+  cursor: pointer;
+}
+/* Medium devices (tablets) */
+@media (max-width: 992px) {
+  .hero-inner {
+    flex-direction: column;
+    text-align: center;
+  }
+  .hero-text h1 {
+    font-size: 2rem;
+  }
+  .hero-text p {
+    font-size: 1rem;
+  }
+  .btn-quote {
+    padding: 10px 20px;
+  }
+  .search-area {
+    display: none; /* or collapse into icon etc */
+  }
+  .site-nav ul {
+    gap: 10px;
+    font-size: 0.9rem;
+  }
+}
+
+/* Small devices (mobile phones) */
+@media (max-width: 600px) {
+  .header-inner {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .logo {
+    margin-bottom: 10px;
+  }
+  .site-nav {
+    width: 100%;
+  }
+  .site-nav ul {
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+  .user-icon {
+    margin-top: 10px;
+  }}
+
+  .bridal{
+    background-color:lavender;
+  }
+  .container1 {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 30px;
+}
+
+.page-title {
+  text-align: center;
+  margin-bottom: 20px;
+  font-size: 2em;
+  color: #000;
+}
+
+/* Tabs navigation */
+.tabs {
+  background-color: #fff;
+  border: 1px solid #ccc;
+}
+
+.tab-nav {
+  display: flex;
+  flex-wrap: wrap;
+  list-style: none;
+  border-bottom: 1px solid #ccc;
+  background-color: #f9f2f9;
+}
+
+.tab-nav-item {
+  flex: 1;
+  text-align: center;
+  padding: 12px 8px;
+  cursor: pointer;
+  border-right: 1px solid #ccc;
+  font-weight: bold;
+  transition: background-color 0.3s;
+}
+
+.tab-nav-item:last-child {
+  border-right: none;
+}
+
+.tab-nav-item:hover {
+  background-color: #eee;
+}
+
+.tab-nav-item.active {
+  color: #9e0f70;
+  border-bottom: 3px solid #9e0f70;
+  background-color: #fff;
+}
+
+/* Tab content panels */
+.tab-content {
+  padding: 20px;
+}
+
+.tab-panel {
+  display: none;
+}
+
+.tab-panel.active {
+  display: block;
+}
+
+
+.package-card {
+  display: grid;
+  grid-template-columns: 120px 1fr auto;
+  grid-template-rows: auto auto;
+  gap: 10px;
+  align-items: center;
+  border-bottom: 1px solid #ddd;
+  padding: 20px 0;
+}
+
+.pkg-img {
+  width: 100%;
+  max-width: 120px;
+  object-fit: cover;
+  border-radius: 4px;
+}
+
+.pkg-info {
+  grid-column: 2;
+}
+
+.pkg-info h2 {
+  font-size: 1.25em;
+  margin-bottom: 5px;
+}
+
+.pkg-info p {
+  font-size: 0.95em;
+  color: #555;
+}
+
+.pkg-meta {
+  grid-column: 3;
+  text-align: right;
+}
+
+.pkg-meta .duration,
+.pkg-meta .price {
+  margin-bottom: 6px;
+  font-weight: bold;
+}
+
+.pkg-action {
+  grid-column: 4;
+  align-self: center;
+}
+
+.book-now-btn {
+    display: inline-block;
+    background-color: #6a0572; 
+    color: #fff;
+    padding: 10px 20px;
+    border-radius: 5px;
+    text-decoration: none;
+    margin-bottom: 20px;
+    transition: background-color 0.3s ease;
+}
+
+.btn-book:hover {
+  background-color: #7a0c55;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .package-card {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto auto auto;
+    text-align: center;
+  }
+  .pkg-meta {
+    text-align: center;
+  }
+  .pkg-action {
+    margin-top: 10px;
+  }
+}
+ footer {
+    background-color: #583150;
+    color: #fff;
+    padding: 40px 20px;
+}
+
+.footer-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding-bottom: 30px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.footer-section {
+    flex: 1;
+    min-width: 200px; 
+    margin: 15px;
+}
+
+.footer-section h4 {
+    font-size: 1.2em;
+    margin-bottom: 20px;
+}
+
+.footer-section ul {
+    list-style: none;
+    padding: 0;
+}
+
+.footer-section ul li {
+    margin-bottom: 10px;
+}
+
+.footer-section ul li a {
+    color: #fff;
+    text-decoration: none;
+    font-size: 1.2em;
+    transition: color 0.3s ease;
+}
+
+.footer-section ul li a:hover {
+    color: #f0f0f0;
+}
+
+.contact-info p {
+    font-size: 1.2em;
+    margin-bottom: 10px;
+    line-height: 1.5;
+}
+
+.footer-bottom {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 20px auto 0;
+    font-size: 1em;
+    text-align: center;
+}
+
+.social-icons a {
+    color: #fff;
+    font-size: 1.2em;
+    margin-left: 15px;
+    transition: color 0.3s ease;
+}
+
+.social-icons a:hover {
+    color: #f0f0f0;
+}
+@media (max-width: 768px) {
+    .footer-container {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .footer-section {
+        text-align: center;
+        margin-bottom: 30px;
+        min-width: unset; /* Remove min-width on small screens */
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+    }
+
+    .footer-bottom p {
+        margin-bottom: 15px;
+    }
+
+    .social-icons {
+        margin-top: 10px;
+    }
+
+    .social-icons a {
+        margin: 0 10px; /* Adjust spacing for social icons */
+    }}
+
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="logo">
+        <img src="beautylogo.png" alt="Beauty Logo">
+      </div>
+      <nav class="site-nav">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="portfolio.html">Portfolio</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+       <div class="nav-icons">
+       <div class="search-box">
+                    <input type="text" placeholder="Search">
+                    <i class="fas fa-search"></i>
+                </div>
+                <a href="user.html"><i class="fas fa-user"></i></a>
+                </div>
+    </div>
+  </header>
+  <section class="bridal">
+   <div class="container1">
+    <h1 class="page-title">BRIDAL PACKAGES</h1>
+
+    <div class="tabs">
+      <ul class="tab-nav">
+        <li class="tab-nav-item active" data-tab="all-services">ALL SERVICES</li>
+        <li class="tab-nav-item" data-tab="bridal-packages">BRIDAL PACKAGES</li>
+        <li class="tab-nav-item" data-tab="party-makeup">PARTY MAKEUP PACKAGES</li>
+        <li class="tab-nav-item" data-tab="saree-draping">SAREE DRAPING</li>
+        <li class="tab-nav-item" data-tab="hairstyling">HAIRSTYLING</li>
+      </ul>
+
+      <div class="tab-content">
+        <div class="tab-panel" id="all-services">
+          <!-- Content for All Services -->
+          <p>All services content …</p>
+        </div>
+        <div class="tab-panel" id="bridal-packages">
+          <!-- Content for Bridal Packages, your image + package boxes -->
+          <div class="package-card">
+            <img src="gal3.png" alt="Bridal Makeup Luxury" class="pkg-img" />
+            <div class="pkg-info">
+              <h2>Bridal Makeup Luxury Package</h2>
+              <p>Indulge In Bridal Elegance: Experience Our Luxury Makeup Package!</p>
+            </div>
+            <div class="pkg-meta">
+              <div class="duration">8 Hr</div>
+              <div class="price">Rs 25000 Negotiable</div>
+            </div>
+            <div class="pkg-action">
+             <a href="book-bridal.html" class="book-now-btn">BOOK NOW</a>
+            </div>
+          </div>
+
+          <div class="package-card">
+            <img src="bride1.png" alt="Bridal Makeup Premium" class="pkg-img" />
+            <div class="pkg-info">
+              <h2>Bridal Makeup Premium Package</h2>
+              <p>Unleash Your Bridal Beauty: Experience The Premium Makeup Package!</p>
+            </div>
+            <div class="pkg-meta">
+              <div class="duration">6 Hr</div>
+              <div class="price">Rs 18000 Negotiable</div>
+            </div>
+            <div class="pkg-action">
+              <a href="book-bridal.html" class="book-now-btn">BOOK NOW</a>
+            </div>
+          </div>
+           <div class="package-card">
+            <img src="gal6.jpg" alt="Bridal Makeup Premium" class="pkg-img" />
+            <div class="pkg-info">
+              <h2>Basic Bridal Makeup Package</h2>
+              <p>Simple Beautiful:Discover Our Basic Bridal Makeup Package!</p>
+            </div>
+            <div class="pkg-meta">
+              <div class="duration">2 Hr</div>
+              <div class="price">Rs 12000 Negotiable</div>
+            </div>
+            <div class="pkg-action">
+            <a href="book-bridal.html" class="book-now-btn">BOOK NOW</a>
+            </div>
+          </div>
+
+
+        </div>
+       
+    </div>
+  </div>
+  </section>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+  const tabs = document.querySelectorAll('.tab-nav-item');
+  const panels = document.querySelectorAll('.tab-panel');
+
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      const target = tab.getAttribute('data-tab');
+
+      // deactivate all
+      tabs.forEach(t => t.classList.remove('active'));
+      panels.forEach(p => p.classList.remove('active'));
+
+      // activate clicked
+      tab.classList.add('active');
+      document.getElementById(target).classList.add('active');
+    });
+  });
+
+  // initialize: show the first tab's panel
+  document.querySelector('.tab-nav-item.active').click();
+});
+  </script>
+  <footer>
+        <div class="footer-container">
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#">About</a></li>
+                    <li><a href="#">Services</a></li>
+                    <li><a href="#">Portfolio</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Services</h4>
+                <ul>
+                    <li><a href="#">Mission</a></li>
+                    <li><a href="#">Integrations</a></li>
+                    <li><a href="#">Features</a></li>
+                    <li><a href="#">Pricing</a></li>
+                    <li><a href="#">Industries</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Other Links</h4>
+                <ul>
+                    <li><a href="#">Blog</a></li>
+                    <li><a href="#">Testimonials</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Cancellation and Refund</a></li>
+                    <li><a href="#">Terms of Service</a></li>
+                </ul>
+            </div>
+            <div class="footer-section contact-info">
+                <h4>Contact Info</h4>
+                <p>8-2-686/DR/9, Banjara Hills, Hyderabad Telangana 500034</p>
+                <p>+91-869-011-0011</p>
+                <p>bookingmyna@gmail.com</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2008-2025 Makeover booking service. All Rights Reserved</p>
+            <div class="social-icons">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

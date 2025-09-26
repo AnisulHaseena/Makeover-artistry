@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Beauty Services</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+   <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:400,700&display=swap">
+ <style>
+    
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Roboto', sans-serif;
+  line-height: 1.4;
+  color: #333;
+}
+
+.container {
+  width: 90%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+
+.site-header {
+  background-color: #583150;
+  color: white;
+  position: relative;
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 15px 0;
+}
+
+.logo img {
+  height: 100px;
+}
+
+.site-nav ul {
+  list-style: none;
+  display: flex;
+  gap: 20px;
+}
+
+.site-nav ul li a {
+  text-decoration: none;
+  color: white;
+  font-weight: bold;
+  font-size: 20px;
+}
+.nav-icons {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.search-box {
+    display: flex;
+    align-items: center;
+    border-radius: 10px;
+    padding: 20px 10px;
+    background-color: #ccc;
+  cursor: pointer;
+}
+
+/* Hero section */
+.hero {
+  background-color: #E877cf;;
+  padding: 40px 0;
+}
+
+.hero-inner {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+}
+
+.hero-text {
+  flex: 1;
+}
+
+.hero-text h1 {
+  font-size: 2.5rem;
+  color: white;
+  margin-bottom: 20px;
+}
+
+.hero-text p {
+  font-size: 1.2rem;
+  color: white;
+  margin-bottom: 30px;
+}
+
+.btn-quote {
+  padding: 12px 25px;
+  background-color: #5f2747;
+  color: white;
+  border: none;
+  font-size: 2rem;
+  cursor: pointer;
+  border-radius: 8px;
+}
+
+.hero-image {
+  flex: 1;
+}
+
+.hero-image img {
+  width: 100%;
+  height:350px;
+  display: block;
+  object-fit: cover;
+}
+
+
+
+/* Responsive behavior */
+
+/* Medium devices (tablets) */
+@media (max-width: 992px) {
+  .hero-inner {
+    flex-direction: column;
+    text-align: center;
+  }
+  .hero-text h1 {
+    font-size: 2rem;
+  }
+  .hero-text p {
+    font-size: 1rem;
+  }
+  .btn-quote {
+    padding: 10px 20px;
+  }
+  .search-area {
+    display: none; /* or collapse into icon etc */
+  }
+  .site-nav ul {
+    gap: 10px;
+    font-size: 0.9rem;
+  }
+}
+
+/* Small devices (mobile phones) */
+@media (max-width: 600px) {
+  .header-inner {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .logo {
+    margin-bottom: 10px;
+  }
+  .site-nav {
+    width: 100%;
+  }
+  .site-nav ul {
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+  .user-icon {
+    margin-top: 10px;
+  }
+  .hero {
+    padding: 20px 0;
+  }
+  .hero-text h1 {
+    font-size: 1.5rem;
+  }
+  .hero-text p {
+    font-size: 0.9rem;
+  }
+  .btn-quote {
+    padding: 8px 16px;
+    font-size: 0.9rem;
+  }
+  .category-label {
+    font-size: 1rem;
+    bottom: 10px;
+    left: 10px;
+    padding: 8px 12px;
+  }
+}
+
+.grid-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 20px;
+}
+
+.grid-item {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid #ddd;
+}
+
+.grid-item img {
+  width: 100%;
+  height:350px;
+  display: block;
+}
+
+.grid-item .content {
+  position: absolute;
+  top: 0;
+  left: 0;
+  /* full size overlay for content */
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 200, 200, 0.5); /* semi-transparent overlay, change color */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  color: #000;
+  transition: background 0.3s;
+}
+
+.grid-item .content h2 {
+  font-size: 1.5rem;
+  margin-bottom: 10px;
+}
+
+.grid-item .content button {
+  padding: 10px 20px;
+  font-size: 1rem;
+  cursor: pointer;
+  border: none;
+  background: #eee;
+  color: #000;
+}
+
+.grid-item:hover .content {
+  background: rgba(0, 200, 200, 0.8);
+}
+
+/* Responsiveness tweaks */
+@media (max-width: 768px) {
+  .grid-container {
+    gap: 15px;
+  }
+  .grid-item .content h2 {
+    font-size: 1.2rem;
+  }
+  .grid-item .content button {
+    font-size: 0.9rem;
+    padding: 8px 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .grid-container {
+    grid-template-columns: 1fr;
+  }
+  .grid-item .content h2 {
+    font-size: 1.1rem;
+  }
+  .grid-item .content button {
+    font-size: 0.8rem;
+  }
+}
+.why-choose-us {
+ 
+  padding: 20px 20px;
+}
+
+.why-choose-us .container {
+   background-color:#E877cf;
+  width:2600px; 
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+ }
+
+.image-side {
+  flex: 1 1 400px; 
+  min-width: 250px;
+}
+
+.image-side img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 10px; 
+}
+
+.content-side {
+  flex: 1 1 300px;
+  min-width: 250px;
+  padding: 20px;
+}
+
+.content-side h2 {
+  font-size: 2rem;
+  color: #000; /* or another color */
+  margin-bottom: 20px;
+}
+
+.content-side ul {
+  list-style-type: disc;
+  margin-left: 20px;
+}
+
+.content-side li {
+  margin-bottom: 12px;
+  color: #000; 
+  font-size: 1.1rem;
+}
+
+/* Responsive: stack image and content on smaller screens */
+@media (max-width: 768px) {
+  .why-choose-us .container {
+    flex-direction: column;
+  }
+  
+  .image-side,
+  .content-side {
+    min-width: 100%;
+    flex: 1 1 100%;
+  }
+  
+  .content-side {
+    padding: 20px 0;
+  }
+}
+.container1 {
+    display: flex;
+    flex-wrap: wrap; 
+    width: 200%;
+    max-width: 1300px;
+    background-color: #fff;
+    overflow: hidden;
+}
+
+.left-section {
+    flex: 1;
+    min-width: 300px; 
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.main-image {
+    max-width: 150%;
+    height: auto;
+    border-radius: 8px;
+}
+
+.right-section {
+    flex: 2; 
+    min-width: 300px; 
+    padding: 40px;
+    background-color:white;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.package-card {
+    background-color:skyblue;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.package-card h1 {
+    font-size: 2.2em;
+    color: #333;
+    margin-bottom: 15px;
+}
+
+.package-card p {
+    font-size: 1.1em;
+    line-height: 1.6;
+    color: #555;
+    margin-bottom: 20px;
+}
+
+.package-card .details {
+    display: flex;
+    justify-content: space-between;
+    font-size: 1em;
+    color: #777;
+    margin-bottom: 25px;
+}
+.book-now-btn {
+    display: inline-block;
+    background-color: #6a0572; 
+    color: #fff;
+    padding: 12px 25px;
+    border-radius: 5px;
+    text-decoration: none;
+    margin-bottom: 20px;
+    font-size: 1.5em;
+     cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+
+.premium-card {
+    background-color:skyblue; 
+}
+
+/* Responsiveness using Media Queries */
+@media (max-width: 768px) {
+    .container1 {
+        flex-direction: column; /* Stack sections vertically on smaller screens */
+        width: 100%;
+        box-shadow: none;
+        border-radius: 0;
+    }
+
+    .left-section, .right-section {
+        min-width: unset;
+        padding: 20px;
+    }
+
+    .right-section {
+        order: -1; /* Puts content section above image on mobile */
+    }
+
+    .package-card {
+        padding: 20px;
+    }
+
+    .package-card h1 {
+        font-size: 1.8em;
+    }
+
+    .package-card p {
+        font-size: 1em;
+    }
+}
+.main-content {
+    padding: 20px;
+    max-width: 1200px;
+    margin: 20px auto;
+}
+
+.ratings-reviews {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px; 
+    justify-content: center;
+}
+
+.card {
+    background-color: #fff;
+    border: 1px solid black;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    padding: 20px;
+    flex: 1; 
+    min-width: 280px;
+    text-align: center;
+    height: 300px;
+}
+.rating-value {
+    font-size: 4em;
+    font-weight: 1000;
+    color:black;
+    margin-bottom: 5px;
+}
+
+.stars {
+    color: orange; /* Star color */
+    font-size: 1.5em;
+    margin-bottom: 10px;
+}
+
+.rating-text, .company-name, .review-text {
+    font-size: 1em;
+    color:black;
+    font-weight: bold;
+}
+
+.reviewer-info {
+    display: flex;
+    align-items: center;
+    justify-content: center; 
+    margin-bottom: 10px;
+}
+
+.avatar {
+    width: 40px;
+    height: 40px;
+    background-color:blueviolet;
+    color: #fff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    margin-right: 10px;
+}
+@media (max-width: 768px) {
+    .ratings-reviews {
+        flex-direction: column; 
+        align-items: center;
+    }
+
+    .card {
+        width: 90%; 
+        max-width: 400px;
+    }
+  }
+  
+  footer {
+    background-color: #583150;
+    color: #fff;
+    padding: 40px 20px;
+}
+
+.footer-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding-bottom: 30px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.footer-section {
+    flex: 1;
+    min-width: 200px; 
+    margin: 15px;
+}
+
+.footer-section h4 {
+    font-size: 1.2em;
+    margin-bottom: 20px;
+}
+
+.footer-section ul {
+    list-style: none;
+    padding: 0;
+}
+
+.footer-section ul li {
+    margin-bottom: 10px;
+}
+
+.footer-section ul li a {
+    color: #fff;
+    text-decoration: none;
+    font-size: 1.2em;
+    transition: color 0.3s ease;
+}
+
+.footer-section ul li a:hover {
+    color: #f0f0f0;
+}
+
+.contact-info p {
+    font-size: 1.2em;
+    margin-bottom: 10px;
+    line-height: 1.5;
+}
+
+.footer-bottom {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 20px auto 0;
+    font-size: 1em;
+    text-align: center;
+}
+
+.social-icons a {
+    color: #fff;
+    font-size: 1.2em;
+    margin-left: 15px;
+    transition: color 0.3s ease;
+}
+
+.social-icons a:hover {
+    color: #f0f0f0;
+}
+@media (max-width: 768px) {
+    .footer-container {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .footer-section {
+        text-align: center;
+        margin-bottom: 30px;
+        min-width: unset; /* Remove min-width on small screens */
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+    }
+
+    .footer-bottom p {
+        margin-bottom: 15px;
+    }
+
+    .social-icons {
+        margin-top: 10px;
+    }
+
+    .social-icons a {
+        margin: 0 10px; /* Adjust spacing for social icons */
+    }}
+ </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="logo">
+        <img src="beautylogo.png" alt="Beauty Logo">
+      </div>
+      <nav class="site-nav">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="portfolio.html">Portfolio</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+       <div class="nav-icons">
+       <div class="search-box">
+                    <input type="text" placeholder="Search">
+                    <i class="fas fa-search"></i>
+                </div>
+                <a href="user.html"><i class="fas fa-user"></i></a>
+                </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container hero-inner">
+      <div class="hero-text">
+        <h1>Quality Bridal Makeup & Hair Styling Services</h1>
+        <p>Certified Professionals To Cater Your Bridal Makeup & Hairstyling Needs</p>
+       
+         <a href="booking.html" class="book-now-btn">Request Quote &gt;</a>
+      </div>
+      <div class="hero-image">
+        <img src="bride1.png" alt="Bridal Makeup">
+      </div>
+    </div>
+  </section>
+
+   <div class="grid-container">
+    <div class="grid-item service bridal">
+      <div class="content">
+        <h2>BRIDAL MAKEUP</h2>
+        <a href="booking.html" class="book-now-btn">BOOK NOW</a>
+      </div>
+    </div>
+     <div class="grid-item service bridal">
+      <img src="bridel2.jpeg" alt="Bridal Makeup Image">
+    </div>
+    <div class="grid-item service party">
+      <div class="content">
+        <h2>PARTY MAKEUP</h2>
+         <a href="booking.html" class="book-now-btn">BOOK NOW</a>
+      </div>
+      
+    </div>
+     <div class="grid-item service party">
+      <img src="party w2.jpg" alt="Party Makeup Image">
+    </div>
+    <div class="grid-item service hair">
+      <img src="hairst.jpg" alt="Hair Styling Image">
+    </div>
+    <div class="grid-item service hair">
+      <div class="content">
+        <h2>HAIR STYLING</h2>
+        <a href="booking.html" class="book-now-btn">BOOK NOW</a>
+      </div>
+    </div>
+     <div class="grid-item service saree">
+      <img src="saree drap.jpg" alt="Saree Draping Image">
+    </div>
+    <div class="grid-item service saree">
+      <div class="content">
+        <h2>SAREE DRAPING</h2>
+          <a href="booking.html" class="book-now-btn">BOOK NOW</a>
+        
+      </div>
+    </div>
+     <section class="why-choose-us">
+    <div class="container">
+      <div class="image-side">
+        <img src="makeup.png" alt="Makeup & Hairstyling" />
+      </div>
+      <div class="content-side">
+        <h2>Why Choose Us?</h2>
+        <ul>
+          <li>Industry Standard Quality Products</li>
+          <li>Bridal Makeup And Hairstyling Services Provided By Friendly Certified Professionals With Advanced Techniques</li>
+          <li>Certified Bridal Makeup And Hairstyling Professionals At Affordable Budgets</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+  </div>
+  
+  <br><br><br><br>
+    <div class="container1">
+        <div class="left-section">
+            <img src="lip.png" alt="Lip gloss" class="main-image">
+        </div>
+        <div class="right-section">
+            <div class="package-card">
+                <h1>Bridal Makeup Luxury Package</h1>
+                <p>Indulge In Bridal Elegance: Experience Our Luxury Makeup Package!</p>
+                <div class="details">
+                    <p>8 Hr</p>
+                    <p>Rs 25000 Negotiable</p>
+                </div>
+                <a href="booking.html"  class="book-now-btn">Request To Book</a>
+            </div>
+            <div class="package-card premium-card">
+                <h1>Bridal Makeup Premium Package</h1>
+                <p>Indulge In Bridal Elegance: Experience Our Luxury Makeup</p>
+                <div class="details">
+                    <p>6 Hr</p>
+                    <p>Rs 20000 Negotiable</p>
+                </div>
+                  <a href="booking.html"  class="book-now-btn">Request To Book</a>
+                
+            </div>
+            
+        </div>
+         <div class="left-section">
+            <img src="lips.png" alt="Lip gloss" class="main-image">
+        </div>
+    </div>
+    <main class="main-content">
+        <section class="ratings-reviews">
+            <div class="card google-rating">
+                <h2 class="rating-value">4.7</h2>
+                <div class="stars">★★★★★</div>
+                <p class="rating-text">Google Overall Rating</p>
+                <p class="company-name">Booking Myna</p>
+            </div>
+
+            <div class="card user-review">
+                <div class="reviewer-info">
+                    <span class="avatar">M</span>
+                    <h3>Manoj Ponda</h3>
+                </div>
+                <div class="stars">★★★★★</div>
+                <p class="review-text">Very Quick Response With Good Artist</p>
+            </div>
+
+            <div class="card user-review">
+                <div class="reviewer-info">
+                    <span class="avatar">S</span>
+                    <h3>Shanvi Sharav</h3>
+                </div>
+                <div class="stars">★★★★★</div>
+                <p class="review-text">Very Quick Response With Good Artist</p>
+            </div>
+        </section>
+    </main>
+    <footer>
+        <div class="footer-container">
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#">About</a></li>
+                    <li><a href="#">Services</a></li>
+                    <li><a href="#">Portfolio</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Services</h4>
+                <ul>
+                    <li><a href="#">Mission</a></li>
+                    <li><a href="#">Integrations</a></li>
+                    <li><a href="#">Features</a></li>
+                    <li><a href="#">Pricing</a></li>
+                    <li><a href="#">Industries</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Other Links</h4>
+                <ul>
+                    <li><a href="#">Blog</a></li>
+                    <li><a href="#">Testimonials</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Cancellation and Refund</a></li>
+                    <li><a href="#">Terms of Service</a></li>
+                </ul>
+            </div>
+            <div class="footer-section contact-info">
+                <h4>Contact Info</h4>
+                <p>8-2-686/DR/9, Banjara Hills, Hyderabad Telangana 500034</p>
+                <p>+91-869-011-0011</p>
+                <p>bookingmyna@gmail.com</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2008-2025 Makeover booking service. All Rights Reserved</p>
+            <div class="social-icons">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
